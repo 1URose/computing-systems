@@ -10,14 +10,17 @@ RD2     FUNCTION RN1,D3
 .1,3/.5,5/1,4
 RD3     FUNCTION RN1,D2
 .5,5/1,3
+
+* Количество завершенных циклов СЭВМ1
         INITIAL X1,0
+* Количество завершенных циклов СЭВМ2
         INITIAL X2,0
+* Количество завершенных циклов СЭВМ3
         INITIAL X3,0
+* Количество завершенных циклов СЭВМ4
         INITIAL X4,0
+* Общее количество завершенных циклов
         INITIAL X5,0
-        INITIAL X6,0
-        INITIAL X7,0
-        INITIAL X8,0
 
         GENERATE ,,,1
         SPLIT 3,INIT,1
@@ -26,24 +29,13 @@ INIT    TEST E P1,4,LOCAL
 LOCAL   SEIZE P1
         ADVANCE FN$SAT
         RELEASE P1
-        SAVEVALUE 5+,1
         QUEUE WAITC
-        SAVEVALUE 6+,1
-        TEST E P1,4,LOW
-        TEST E F$CVM,0,INTR
-        TRANSFER ,HIGH
-INTR    SAVEVALUE 7+,1
-HIGH    PREEMPT CVM,PR
+        PREEMPT CVM,PR
         DEPART WAITC
         ADVANCE FN$CENT
         RETURN CVM
-        TRANSFER ,DONE
-LOW     SEIZE CVM
-        DEPART WAITC
-        ADVANCE FN$CENT
-        RELEASE CVM
-DONE    SAVEVALUE P1+,1
-        SAVEVALUE 8+,1
+        SAVEVALUE P1+,1
+        SAVEVALUE 5+,1
         TRANSFER ,LOCAL
 
         GENERATE 1000
