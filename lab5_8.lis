@@ -1,4 +1,4 @@
-    Student GPSS/H Release 3.70 (CT256)     21 Nov 2026   22:54:37     File: lab5_8.gps
+    Student GPSS/H Release 3.70 (CT256)      7 Dec 2026   00:19:09     File: lab5_8.gps
 
     Line# Stmt#  If Do  Block#  *Loc	Operation	A,B,C,D,E,F,G	Comments  
  
@@ -10,86 +10,83 @@
         6     6                 2       FUNCTION RN2,D3
         7     7                 .1,3/.5,5/1,4
         8     8                  
-        9     9                 4       FUNCTION RN4,D2
-       10    10                 .2,2/1,4
+        9     9                 3       FUNCTION P2,E3
+       10    10                 1,7/2,2/3,8
        11    11                  
-       12    12                 5       FUNCTION P1,M4
-       13    13                 1,FN1/2,FN2/3,5/4,FN4
+       12    12                 4       FUNCTION RN4,D2
+       13    13                 .2,2/1,4
        14    14                  
-       15    15              1          GENERATE ,,,4,15
-       16    16              2          ASSIGN 1,1
-       17    17              3          TRANSFER ,CPU1
-       18    18                  
-       19    19              4          GENERATE 10,1,,,30
-       20    20              5          ASSIGN 1,2
-       21    21              6          TRANSFER ,CPU2
-       22    22                  
-       23    23              7          GENERATE ,,,2,25
-       24    24              8          ASSIGN 1,3
-       25    25              9          TRANSFER ,CPU3
-       26    26                  
-       27    27             10          GENERATE ,,,3,35
-       28    28             11          SAVEVALUE NUM4+,1
-       29    29             12          ASSIGN 1,4
-       30    30             13          ASSIGN 2,X$NUM4
-       31    31             14          TRANSFER ,CPU4
-       32    32                  
-       33    33             15  CPU1    QUEUE WAITCP1
-       34    34             16          SEIZE CP1
-       35    35             17          DEPART WAITCP1
-       36    36             18          ADVANCE 5,3
-       37    37             19          RELEASE CP1
-       38    38             20          TRANSFER ,MEMORY
-       39    39                  
-       40    40             21  CPU2    QUEUE WAITCP2
-       41    41             22          SEIZE CP2
-       42    42             23          DEPART WAITCP2
-       43    43             24          ADVANCE 6
-       44    44             25          RELEASE CP2
-       45    45             26          TRANSFER ,MEMORY
-       46    46                  
-       47    47             27  CPU3    QUEUE WAITCP3
-       48    48             28          SEIZE CP3
-       49    49             29          DEPART WAITCP3
-       50    50             30          ADVANCE 4
-       51    51             31          RELEASE CP3
-       52    52             32          TRANSFER ,MEMORY
-       53    53                  
-       54    54             33  CPU4    QUEUE WAITCP4
-       55    55             34          SEIZE CP4
-       56    56             35          DEPART WAITCP4
+       15    15                 5       FUNCTION P1,M4
+       16    16                 1,FN1/2,FN2/3,5/4,FN4
+       17    17                  
+       18    18              1          GENERATE ,,,4,15
+       19    19              2          ASSIGN 1,1
+       20    20              3          TRANSFER ,CPU1
+       21    21                  
+       22    22              4          GENERATE 10,1,,,30
+       23    23              5          ASSIGN 1,2
+       24    24              6          TRANSFER ,CPU2
+       25    25                  
+       26    26              7          GENERATE ,,,2,25
+       27    27              8          ASSIGN 1,3
+       28    28              9          TRANSFER ,CPU3
+       29    29                  
+       30    30             10          GENERATE ,,,3,35
+       31    31             11          SAVEVALUE NUM4+,1
+       32    32             12          ASSIGN 1,4
+       33    33             13          ASSIGN 2,X$NUM4
+       34    34             14          TRANSFER ,CPU4
+       35    35                  
+       36    36             15  CPU1    QUEUE WAITCP1
+       37    37             16          SEIZE CP1
+       38    38             17          DEPART WAITCP1
+       39    39             18          ADVANCE 5,3
+       40    40             19          RELEASE CP1
+       41    41             20          TRANSFER ,MEMORY
+       42    42                  
+       43    43             21  CPU2    QUEUE WAITCP2
+       44    44             22          SEIZE CP2
+       45    45             23          DEPART WAITCP2
+       46    46             24          ADVANCE 6
+       47    47             25          RELEASE CP2
+       48    48             26          TRANSFER ,MEMORY
+       49    49                  
+       50    50             27  CPU3    QUEUE WAITCP3
+       51    51             28          SEIZE CP3
+       52    52             29          DEPART WAITCP3
+       53    53             30          ADVANCE 4
+       54    54             31          RELEASE CP3
+       55    55             32          TRANSFER ,MEMORY
+       56    56                  
 
-    Student GPSS/H Release 3.70 (CT256)     21 Nov 2026   22:54:37     File: lab5_8.gps
+    Student GPSS/H Release 3.70 (CT256)      7 Dec 2026   00:19:09     File: lab5_8.gps
 
     Line# Stmt#  If Do  Block#  *Loc	Operation	A,B,C,D,E,F,G	Comments  
  
-       57    57             36          TEST E P2,1,C4B
-       58    58             37          ADVANCE 7
-       59    59             38          TRANSFER ,C4END
-       60    60             39  C4B     TEST E P2,2,C4C
-       61    61             40          ADVANCE 2
-       62    62             41          TRANSFER ,C4END
-       63    63             42  C4C     ADVANCE 8
-       64    64             43  C4END   RELEASE CP4
-       65    65             44          TRANSFER ,MEMORY
-       66    66                  
-       67    67             45  MEMORY  QUEUE QMEM
-       68    68             46          SEIZE MEM
-       69    69             47          DEPART QMEM
-       70    70             48          ADVANCE FN5
-       71    71             49          RELEASE MEM
-       72    72             50          TEST E P1,1,RET2
-       73    73             51          TRANSFER ,CPU1
-       74    74             52  RET2    TEST E P1,2,RET3
-       75    75             53          TRANSFER ,CPU2
-       76    76             54  RET3    TEST E P1,3,RET4
-       77    77             55          TRANSFER ,CPU3
-       78    78             56  RET4    TRANSFER ,CPU4
-       79    79                  
-       80    80             57          GENERATE 80
-       81    81             58          TERMINATE 1
-       82    82                         START 1
-       83    83                         END
+       57    57             33  CPU4    QUEUE WAITCP4
+       58    58             34          SEIZE CP4
+       59    59             35          DEPART WAITCP4
+       60    60             36          ADVANCE FN3
+       61    61             37          RELEASE CP4
+       62    62             38          TRANSFER ,MEMORY
+       63    63                  
+       64    64             39  MEMORY  QUEUE QMEM
+       65    65             40          SEIZE MEM
+       66    66             41          DEPART QMEM
+       67    67             42          ADVANCE FN5
+       68    68             43          RELEASE MEM
+       69    69             44          TEST E P1,1,RET2
+       70    70             45          TRANSFER ,CPU1
+       71    71             46  RET2    TEST E P1,2,RET3
+       72    72             47          TRANSFER ,CPU2
+       73    73             48  RET3    TEST E P1,3,RET4
+       74    74             49          TRANSFER ,CPU3
+       75    75             50  RET4    TRANSFER ,CPU4
+       76    76                  
+       77    77             51          GENERATE 80
+       78    78             52          TERMINATE 1
+       79    79                         START 1
+       80    80                         END
 
 Entity Dictionary (in ascending order by entity number; "*" => value conflict.)
 
@@ -97,7 +94,7 @@ Entity Dictionary (in ascending order by entity number; "*" => value conflict.)
 
            Queues: 1=WAITCP1       2=WAITCP2       3=WAITCP3       4=WAITCP4       5=QMEM
 
-        Functions: 1               2               4               5
+        Functions: 1               2               3               4               5
 
  Fullword Savexes: 1=NUM4
 
@@ -107,60 +104,58 @@ Entity Dictionary (in ascending order by entity number; "*" => value conflict.)
 
 Symbol   Value   EQU Defns  Context      References by Statement Number
  
-C4B         39          60  Block           57
-C4C         42          63  Block           60
-C4END       43          64  Block           59    62
-CPU1        15          33  Block           17    73
-CPU2        21          40  Block           21    75
-CPU3        27          47  Block           25    77
-CPU4        33          54  Block           31    78
-MEMORY      45          67  Block           38    45    52    65
-RET2        52          74  Block           72
-RET3        54          76  Block           74
-RET4        56          78  Block           76
+CPU1        15          36  Block           20    70
+CPU2        21          43  Block           24    72
+CPU3        27          50  Block           28    74
+CPU4        33          57  Block           34    75
+MEMORY      39          64  Block           41    48    55    62
+RET2        46          71  Block           69
+RET3        48          73  Block           71
+RET4        50          75  Block           73
  
-CP1          1              Facility        34    37
-CP2          2              Facility        41    44
-CP3          3              Facility        48    51
-CP4          4              Facility        55    64
-MEM          5              Facility        68    71
+CP1          1              Facility        37    40
+CP2          2              Facility        44    47
+CP3          3              Facility        51    54
+CP4          4              Facility        58    61
+MEM          5              Facility        65    68
  
-QMEM         5              Queue           67    69
-WAITCP1      1              Queue           33    35
-WAITCP2      2              Queue           40    42
-WAITCP3      3              Queue           47    49
-WAITCP4      4              Queue           54    56
+QMEM         5              Queue           64    66
+WAITCP1      1              Queue           36    38
+WAITCP2      2              Queue           43    45
+WAITCP3      3              Queue           50    52
+WAITCP4      4              Queue           57    59
  
-1            1           3  Function        13
-2            2           6  Function        13
-4            4           9  Function        13
-5            5          12  Function        70
+1            1           3  Function        16
+2            2           6  Function        16
+3            3           9  Function        60
+4            4          12  Function        16
+5            5          15  Function        67
  
-NUM4         1              Fullword Svx    28    30
+NUM4         1              Fullword Svx    31    33
  
-1            1              Parameter       12    16    20    24    29    72    74    76
-2            2              Parameter       30    57    60
+1            1              Parameter       15    19    23    27    32    69    71    73
+2            2              Parameter        9    33
  
 1            1              Random Nmbr      3
 2            2              Random Nmbr      6
-4            4              Random Nmbr      9
+4            4              Random Nmbr     12
 
 
 
 Storage Requirements (Bytes)
 
-Compiled Code:     1630
+Compiled Code:     1660
 Compiled Data:      328
 Miscellaneous:        0
 Entities:          1075
 Common:           10000
 -----------------------
-Total:            13033
+Total:            13063
 
 GPSS/H Model Size:
 
-Control Statements      7
-Blocks                 58
+Control Statements      8
+Blocks                 52
 
 
 
@@ -171,28 +166,22 @@ Relative Clock: 80.0000   Absolute Clock: 80.0000
 
 
 Block Current     Total  Block Current     Total  Block Current     Total  Block Current     Total  Block Current     Total
-1                     4  11                    3  CPU2        2        13  31                    4  41                    5 
-2                     4  12                    3  22                   11  32                    4  C4C         1         5 
-3                     4  13                    3  23                   11  CPU4                 15  C4END                14 
-4                     8  14                    3  24          1        11  34                   15  44                   14 
-5                     8  CPU1                  4  25                   10  35                   15  MEMORY     12        32 
-6                     8  16                    4  26                   10  36                   15  46                   20 
-7                     2  17                    4  CPU3                  4  37                    5  47                   20 
-8                     2  18                    4  28                    4  38                    5  48          1        20 
-9                     2  19                    4  29                    4  C4B                  10  49                   19 
-10                    3  20                    4  30                    4  40                    5  50                   19 
+1                     4  11                    3  CPU2        2        13  31                    4  41                   20 
+2                     4  12                    3  22                   11  32                    4  42          1        20 
+3                     4  13                    3  23                   11  CPU4                 15  43                   19 
+4                     8  14                    3  24          1        11  34                   15  44                   19 
+5                     8  CPU1                  4  25                   10  35                   15  45                    0 
+6                     8  16                    4  26                   10  36          1        15  RET2                 19 
+7                     2  17                    4  CPU3                  4  37                   14  47                    5 
+8                     2  18                    4  28                    4  38                   14  RET3                 14 
+9                     2  19                    4  29                    4  MEMORY     12        32  49                    2 
+10                    3  20                    4  30                    4  40                   20  RET4                 12 
 
 
 
 Block Current     Total  
-51                    0 
-RET2                 19 
-53                    5 
-RET3                 14 
-55                    2 
-RET4                 12 
-57                    1 
-58                    1 
+51                    1 
+52                    1 
 
 
 
@@ -220,15 +209,15 @@ Facility  Total  Avail  Unavl     Entries    Average   Current  Percent  Seizing
 Non-zero Fullword Savevalues:  (NAME : VALUE)
 
     NUM4:           3
-
+
+
+
   Random    Antithetic     Initial     Current      Sample   Chi-Square
   Stream      Variates    Position    Position       Count   Uniformity
        1           OFF      100000      100013          13       N/A
        2           OFF      200000      200005           5       N/A
        4           OFF      400000      400013          13       N/A
-
-
-
+
 Status of Common Storage
 
     7080 bytes available
@@ -239,11 +228,11 @@ Simulation complete.  Absolute Clock: 80.0000
 
 
 
-Total Block Executions: 478
+Total Block Executions: 443
 
-Blocks / second:        16426116
+Blocks / second:        12693406
 
-Microseconds / Block:   0.06
+Microseconds / Block:   0.08
 
 
 
